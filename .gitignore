@@ -13,3 +13,7 @@ App/Resources/*.bin
 App/Resources/*.ntm
 Packages/MiOSFlasherCore/Tests/MiOSFlasherCoreTests/Fixtures/*.bin
 Packages/MiOSFlasherCore/Tests/MiOSFlasherCoreTests/Fixtures/*.ntm
+
+# Python 脚本缓存
+__pycache__/
+*.pyc
