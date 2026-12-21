@@ -1,10 +1,10 @@
 # MIOS Flasher · iOS（九号 TFT 2.5.15「米系」仪表固件 / 主题刷写器）
 
-把 Android 版 `miosflasher_v1.6.0.apk`（`com.mios.flasher`，来自 [ninebot-tft-miui-firmware](https://github.com/ampm801031-ux/ninebot-tft-miui-firmware)）**完整逆向后重写为 Swift/SwiftUI 的 iOS 实现**，协议层与 Android 原实现逐字节一致，由 GitHub Actions 云端编译产出**未签名 IPA**。
+把 Android 版 `miosflasher_v1.6.2.apk`（`com.mios.flasher`，来自 [ninebot-tft-miui-firmware](https://github.com/ampm801031-ux/ninebot-tft-miui-firmware)）**完整逆向后重写为 Swift/SwiftUI 的 iOS 实现**，协议层与 Android 原实现逐字节一致，由 GitHub Actions 云端编译产出**未签名 IPA**。
 
 > 只用于自己车辆仪表的固件升级与主题维护。刷机有风险，请确认 TFT 版本为 **2.5.15（0x025F）** 再操作。
 >
-> **Git 历史中不包含第三方固件包与主题包**（云端构建时会从上游 v1.6.0 Release 临时下载并打进入 IPA）（`mios-tft.bin`、原厂回滚包、`eva_system01.ntm` 均已移除且不进入 Git 历史），请自行从官方 APK / Release 提取后通过 App 的「导入本地固件 / 本地主题」加载，或自行放入 `App/Resources/` 本地构建。
+> **Git 历史中不包含第三方固件包与主题包**（云端构建时会从上游 v1.6.2 Release 临时下载并打进入 IPA）（`mios-tft.bin`、原厂回滚包、`eva_system01.ntm` 均已移除且不进入 Git 历史），请自行从官方 APK / Release 提取后通过 App 的「导入本地固件 / 本地主题」加载，或自行放入 `App/Resources/` 本地构建。
 
 ---
 
@@ -173,9 +173,9 @@ swift test
 
 ---
 
-## 7. 同步上游更新（上游仓库已到 v1.6.0）
+## 7. 同步上游更新（上游仓库已到 v1.6.2）
 
-上游每发一版，按下面四步同步即可，本仓库已按此流程对齐到 **v1.6.0**：
+上游每发一版，按下面四步同步即可，本仓库已按此流程对齐到 **v1.6.2**：
 
 1. **拉新包**：`gh release download <tag> --repo ampm801031-ux/ninebot-tft-miui-firmware`，拿到新 APK 与新资产。
 2. **判协议是否变了**：`jadx -d src --no-res <apk>`，与上一版反编译结果比对
@@ -184,6 +184,19 @@ swift test
    （jadx 偶尔会把某些方法判为"Method not decompiled"，那是反编译失败不是改动，用 `--fallback` 或比对字面量/常量确认。）
 3. **换本地内置资源（可选）**：`unzip -p <apk> assets/xxx > App/Resources/xxx`，并更新 `AppModel.miosAsset` 的 `expectedSize` / `expectedSha256` 与界面版本文案。`App/Resources/*.bin|*.ntm` 已被 `.gitignore` 忽略，只留在本地，不要提交。
 4. **验证 + 云编译**：`swift test`（核心层）→ 推送 → 等 macos-15 Actions → `gh release upload` 更新资产。
+
+### v1.6.2 同步记录（2026-12-21）
+
+| 项目 | v1.6.0 | v1.6.2 |
+| --- | --- | --- |
+| `mios-tft.bin` | 4,158,692 B / `b8b2cee6…` | **4,160,624 B / `c00844a2…`** |
+| `eva_system01.ntm` | 414,576 B / `fb5975c7…` | **439,936 B / `549f2597…`** |
+| `bmw_id8.ntm` | 950,664 B / `d0bfc31a…` | 950,664 B / `d0bfc31a…`（未变） |
+| `ktm_track_big.ntm` | 482,000 B / `de5bf4ad…` | 482,000 B / `de5bf4ad…`（未变） |
+| 协议层（BLE / Encryption2 / OTA / MTH1 / NTM1 校验） | — | **零改动**：两版 jadx 反编译逐文件比对，2740 个类仅 9 个文件有差异——8 个为 Kotlin/Material 库反编译噪声（WARN 注释、方法重命名但实现体相同），唯一实质差异 `MainActivity.java` 仅改 `SHA256_MIOS_TFT` / `SIZE_MIOS_TFT` 常量与界面文案；方法集合、字符串字面量、类字段全一致 |
+| 上游新增 | — | 来电响铃 / 蓝牙通话交互、EXT_CALL_STATE(285) / EXT_CALL_ELAPSED_S(286) 寄存器、DYN_POPUP_BODY 子索引、动能回收三档文案；均为仪表固件与主题内容，刷写协议未涉及 |
+
+> 升级提醒：新版 `.ntm` 不会自动覆盖正在启用中的旧主题槽位，上传前先切回内置或删除旧槽位。
 
 ### v1.6.0 同步记录（2026-12-19）
 
