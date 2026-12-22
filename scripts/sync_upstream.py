@@ -44,10 +44,12 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = [
     "mios-tft.bin",
     "Stock_TFT_2.5.15_FullAB_Rollback.bin",
+    "xiaomi_os.ntm",
     "eva_system01.ntm",
     "bmw_id8.ntm",
     "ktm_track_big.ntm",
 ]
+THEMES = ["xiaomi_os.ntm", "eva_system01.ntm", "bmw_id8.ntm", "ktm_track_big.ntm"]
 
 
 def log(msg):
@@ -215,7 +217,7 @@ def compute_metrics(assets_dir):
                     if part in z.namelist():
                         m["firmware"]["partitions"][part] = z.getinfo(part).file_size
     # 主题 CRC32（整包）
-    for theme in ["eva_system01.ntm", "bmw_id8.ntm", "ktm_track_big.ntm"]:
+    for theme in THEMES:
         p = d / theme
         if p.exists():
             h = f"{crc32_of(p.read_bytes()):08X}"

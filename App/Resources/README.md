@@ -4,8 +4,8 @@
 
 - `mios-tft.bin`
 - `Stock_TFT_2.5.15_FullAB_Rollback.bin`
-- `eva_system01.ntm`（v1.6.2 可选）
-- `bmw_id8.ntm`（v1.6.2 可选，BMW iDrive 8 主题）
-- `ktm_track_big.ntm`（v1.6.2 可选，KTM 赛道主题）
+- `eva_system01.ntm`（v1.6.3 可选）
+- `bmw_id8.ntm`（v1.6.3 可选，BMW iDrive 8 主题）
+- `ktm_track_big.ntm`（v1.6.3 可选，KTM 赛道主题）
 
 这些文件已在 `.gitignore` 中忽略，不会被 `git add` 提交。也可以在 App 中直接「导入本地固件 / 本地主题」。
